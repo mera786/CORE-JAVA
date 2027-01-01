@@ -1,34 +1,6 @@
 1️⃣ Core Java Basics  :
 #########################
 
-Q1. What is Java?
-Java is a high-level, object-oriented, platform-independent programming language.
-Note:-  
--> High-level : High-level languages use syntax that is easier for humans to read and write, like English-like keywords (if, for, class, etc.).
-                Example: System.out.println("Hello"); is readable to humans, whereas machine code (10101010...) is not.
--> platform-independent : Java programs are platform-independent because the bytecode runs on any OS via JVM, so you don’t have to rewrite code for different systems.
-
-
-Q2. What are the features of Java? 
-     -> Object-Oriented – Based on classes and objects for modularity.
-     -> Platform-Independent – Write once, run anywhere using JVM.
-     -> Robust – Strong memory management and error handling.
-     -> Portable – Can run across devices and OS without changes.
-     -> High Performance – Uses JIT compiler for faster execution.
-     -> Multithreaded – Supports multiple threads for concurrent tasks.
-
-Q3. DIFFERENCE BETWEEN JVM,JRE AND JDK ?
-| Component | What it is                                     | Contains                                                                                                           |
-| --------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **JVM**   | Java Virtual Machine, runs bytecode            | Just the JVM itself (executes `.class` files), componenet contains : classloader, execution engine, memory area    |
-| **JRE**   | Java Runtime Environment, runs Java apps       | **JVM + Core Java Libraries** (like `java.lang`, `java.util`)                                                      |
-| **JDK**   | Java Development Kit, for developing Java apps | **JRE + Development Tools** (`javac`, `jar`, `javadoc`, debugger, etc.)                                            |
-
-
-Q4. Explain new keyword in Java.
-Used to create new object instances and allocate memory on the heap.
-
-
 Q6. What are wrapper classes in Java?
 Convert primitive data types to objects (Integer, Double, Boolean, etc.)
 
@@ -42,90 +14,9 @@ Unboxing: Wrapper Object → primitive automatically.
                int num = obj;         // unboxing happens automatically
            Note:- You didn’t call obj.intValue(), but Java did it internally.
 
-Q8. What is a constant in Java?
-A constant whose value cannot change, to declare constant used final keyword. 
-
-Q9. Explain static keyword.
-Belongs to class rather than instance; shared among all objects.
-
-Q10. Explain final keyword ?
--  final class → cannot be extended.
--  final method → cannot be overridden.
--  final variable → constant value.
 
 
-Q12. Explain instanceof keyword.
-Checks whether an object is an instance of a specific class or subclass.
-Example :
-specific class :-
- List<Object> list = new ArrayList<>();
-        list.add("Java"); 
-        list.add(100); 
-        list.add(new Date());
 
-        for (Object obj : list) {
-            if (obj instanceof String) {
-                System.out.println(obj + " is a String");
-            } else if (obj instanceof Integer) {
-                System.out.println(obj + " is an Integer");
-            } else {
-                System.out.println(obj + " is some other type");
-            }
-subclass :- 
-class Animal {}
-class Dog extends Animal {}
- public static void main(String[] args) {
-        Animal a = new Animal();
-        Dog d = new Dog();
-        System.out.println(a instanceof Animal); // true
-        System.out.println(d instanceof Dog);    // true
-        System.out.println(d instanceof Animal); // true (Dog is a subclass of Animal)
-        System.out.println(a instanceof Dog);    // false (Animal is not Dog)
-    }
-
-Q13. How many types of variables in java ?
-variables are categorized mainly into three types :
- a. Local Variables
- b. Instance Variables (Non-Static Variables)
- c. Static Variables (Class Variables)
-
-Q14. Difference between Static vs non-static variable ?
-Static variable: 
-- Static variables are also called class variable and belong to class. 
-- Static variables declare outside of method but inside of class using static keyword. 
-- Static variable can be access directly with class name , object creation not mandatory. 
-- Static variable has global access directly with class name. 
-- Not mandatory to initialize. 
-Non-static variable: 
-- Non-static variables are also called instance variable and belong to object. 
-- Non-Static variables declare outside of method but inside of class without using static keyword. 
-- To access non-static variable object creation mandatory. 
-- Non-static doesn’t have global access, after creation object can be accessed. 
-- Not mandatory to initialize.
-
-Q15. Difference between static vs local variable ?
-Static variable: 
-- Static variables are also called class variable and belong to class. 
-- Static variables declare outside of method but inside of class using static keyword. 
-- Static variable can be access directly with class name , object creation not mandatory. 
-- Static variable has global access directly with class name. 
-- Not mandatory to initialize. 
-Local variable: 
-- Local variables are belong to Method/ block-level. 
-- Local variables are declare inside method and should be used only within the method. 
-- Local variables can be accessed directly without object reference or class name. 
-- mandatory to initialize.
-
-Q16. Explain Reference variable ?
-- reference variable can store either null value or object address. 
-- Data type of reference variable is class name. 
-- Reference variable can be treaded as : static ,non-static and local  
-
-Q17. Can we use a static variable in a non-static method?
- yes
-
-Q18. Can we use a non-static variable in a static method?
-Non-static variables belong to objects. Without an object, a static method cannot directly access instance variables. give compile time error.
 
 
 Q19. WHY JAVA IS NOT 100% OBJECT – ORIENTED ?
@@ -134,71 +25,11 @@ Java is called object-oriented, but not 100% OOP because it has some features th
 - Static Methods and Variables : Static members belong to the class, not to an object. however everything should be tied to an object.
 - Main Method : The main() method is static, It runs without creating an object of the class, which violates pure OOP principles.
 
-Q20. Why is the main() method static in Java?
-By declaring main method as static to allow JVM to call main method directly without creating instance of the class.
-
-Q21. instead of string [] as main method argument can we pass int array ?
-- Main method to have exact signature. 
-- The arguments passed to a Java program via the command line are always treated as strings. Even if you pass numbers, 
-  they are received as strings and must be converted to integers if needed,
-   eg- 
-  public static void main(String[] args) {
-    int[] numbers = new int[args.length];
-    for (int i = 0; i < args.length; i++) {
-        numbers[i] = Integer.parseInt(args[i]);
-    }}
-
-Q22. What is a Default Value in Java?
-Default value is the pre-assigned value,It we don’t store any value of a variable then depending on it’s data type, automatically some value store by compiler, called default value.
-
-
-Q23. Why pointers are not used in Java?
-Because JVM is responsible for implicit memory allocation. To avoid direct access to memory by user. 
-
-Q24. Difference between Compiler, Interpreter and JIT ?
-Compiler :
-- It takes your entire program and converts it into machine language (computer can understand) before running it.
-- Think of the compiler as a translator for the whole book, After translation, you can run it anytime without translating again.
-   eg- javac converts .java → .class.
-Interpreter :
-- It reads one line at a time and immediately executes it.
-- Think of the interpreter as a translator while reading the book,No separate program file is created.
-JIT (Just-In-Time Compiler) :
-- JVM first starts like an interpreter (line by line).
-- Think of JIT as a smart hybrid translator, For parts used a lot (“hot spots”), JIT translates them to machine code to make them run faster.
-  eg- loops or frequently used methods.
-
-Q25. tell methods name present in object class?
-- public final Class<?> getClass()
-- public int hashCode()
-- public boolean equals(Object obj)
-- protected Object clone()
-- public String toString()
-- public final void notify()
-- public final void notifyAll()
-- public final void wait(long timeout) :
-                            - Overloaded forms: public final void wait(long timeout, int nanos) , public final void wait() 
-- protected void finalize()
 
 
 Q26. What is the difference between == operator for primitives and objects?
 - Primitives → value comparison
 - Objects → reference comparison
-
-
-
-Q29. Explain package in Java.
-Packages are just like folder that helps organize your classes, interfaces, enums, and sub-packages into groups.
-
-Q30. Explain Difference Between Primitive vs Non-Primitive Data Types ?
-Primitive :
-- They store simple values directly in memory (stack memory usually).
-- Number of types: 8    byte, short, int, long, float, double, char, boolean
-- can't assign null
-Non-Primitive Data Types :
-- They store references (addresses) to objects, not the actual data in heap memory (actual object) + reference in stack.
-- eg : String, Arrays, Classes, Interfaces, Enums, Objects you create (custom objects)
-- can be assign to null to indicate no object reference.
 
 
 Q31. Explain Difference between Stack and heap Memeory ?
@@ -229,22 +60,7 @@ void test() {
     System.out.println("Hello"); // ❌ Unreachable
 }
 
-Q33. Can we create more than one main method in the same class?
-No, main method should exact one with same signature for JVM but through overloading concept we can create. but jvm will not call directly, need manual to call 
 
-
-Q34. What is Data Hiding ?
-Data Hiding in Java means restricting direct access to the data (variables) of a class and allowing access only through controlled methods (getters/setters).
-It is mainly achieved using the private access modifier.
-
-
-Q35. Difference between sub class and non-sub class?
-SUB CLASS: 
- - A sub-class has an inheritance relationship with its super class.  
- - A class which is derived from another class is called sub-class. 
-NON-SUB CLASS: 
- - A non-sub class does not have inheritance relationship. 
- - Without inheritance when we access one class member in another class called non-sub class.
 
 Q36. Difference between 'return' and 'return value' ?
 Return : 
@@ -258,64 +74,8 @@ Return Value:
  - It returns both value and control to method calling statement.
 
 
-Q43. What happens when int and double are added?
-the smaller type (int) is promoted to the larger type (double), and the result takes the larger type.
 
 
-Q44. Can we add char + int? What is the result?
-char in Java is internally stored as an integer (Unicode value).When a char is used in arithmetic with an int, the char is promoted to int automatically.
-The result is always an int.
-
-
-Q45. What is type casting?
-👉 Definition: Converting one data type into another is called type casting.
-
-Types of Type Casting:
- - Primitive Type Casting (between primitive data types like int, double, char).
- - Reference Type Casting (Class Casting) (between objects/classes).
-    - Primitive Type Casting
-      -----------------------
-      Primitive type casting is of two types:
-       a. Widening (Implicit Casting) :- Smaller → Larger data type,Done automatically by JVM (no data loss).
-          eg- int x = 10;
-              double y = x; 
-       b. Narrowing (Explicit Casting) :- Larger → Smaller data type,Done manually by programmer using (type) casting.May cause data loss.
-           eg- double a = 10.55;
-               int b = (int) a; 
-
-Q47. What is upcasting and downcasting?  Note:- up and down casting terms used in during reference type casting means object wale me.
-    - Reference Type Casting  
-    -------------------------
-    👉 Casting between objects in the inheritance
-    Class Casting is of two types:
-        a. Upcasting (Implicit casting) :- Subclass object → Superclass reference,Always safe and automatic.
-           eg- class Animal { 
-                  void sound() { 
-                 System.out.println("Animal sound"); 
-               } }
-               class Dog extends Animal {
-               void sound() { System.out.println("Dog barks"); 
-               } }
-               Animal a = new Dog(); // upcasting (Dog → Animal)
-                      a.sound(); // works
-       b. Downcasting (Explicit) :- Superclass reference → Subclass reference,Must be done manually using (Subclass).Not always safe → may throw ClassCastException at runtime.
-          eg-
-              Animal a = new Dog(); // upcasting
-              Dog d = (Dog) a;      // downcasting (explicit)
-              d.bark();  // works
-              Animal a2 = new Animal();
-              Dog d2 = (Dog) a2;  // ❌ Runtime error: ClassCastException
-
-
-Q51. Can you cast Object obj = "Hello" to Integer? 
-Answer: ClassCastException
-
-Q52. What are Marker interfaces ? and why it use ?
-- An interface with no methods or fields is called a marker interface.
-- Acts like a tag to the JVM or compiler that the class implementing it should be treated in a special way at runtime. 
-- eg :
-   a. Serializable:- Marks a class as serializable, meaning its objects can be converted into a byte stream
-   b. Cloneable  :- Marks a class as cloneable, meaning objects of this class are allowed to be cloned using the Object.clone() method. Without this, calling clone() throws CloneNotSupportedException.
 
 Q53. What is Blank Field Error ?
 - When we make variable static and final , and do not initialize then we get blank field error.
@@ -406,87 +166,10 @@ Q58. How will you prevent a class not to be cloned?
 
 
 
-    CONSTRUCTOR  :
-    ---------------
-Q1. What is a Constructor? and What it does ?
- Constuctor :
- - A constructor is a special method in a class.
- - Name: Must be same as the class name.
- - No return type (not even void).
- - Runs automatically when you create an object using new.
-What it does :
-- Its main job is to initialize objects when they are created.
-
-Q2. What are the types of Constructor ?
-DEFAULT/ NON-PARAMETERIZED: 
-- It is automatically created by the compiler if no other constructor is defined. 
-PARAMETRIZED : 
-- It is used to initialize the objects with user defined values. 
-
-Q3. Explain Constructor Overloading ?
-- Definition: When a class has multiple constructors with different parameters.
-- Key: Same class, same constructor name, different parameter list.
-- Purpose: To initialize objects in different ways.
-
-Q4. What is constructor chaining ?
-When one constructor calls another constructor To reuse constructor code and avoid duplication. Two Types of Constructor Chaining :
-- Within the same class: Use this()
-- From parent class: Use super()
-Note:- First statement in constructor must be this() or super() if used with some other statement but cannot use both in the same constructor. otherwise give compile time error. 
-
-Q5. Can Constructor Inherited/override ?
-Constructor is not inherited, so subclass cannot override superclass constructor.
-
-Q6. Does Constructor return any value ?
-No, Permanently void, if you apply void then it becomes method.
-
-Q7. Difference between Constructor and Methods ?
-| Feature         | Constructor                          | Method                                      |
-| --------------- | ------------------------------------ | ------------------------------------------- |
-| **Purpose**     | Initializes an object                | Performs a task or behavior                 |
-| **Name**        | Must be **same as class name**       | Can have **any name**                       |
-| **Return type** | **No return type** (not even void)   | Must have a return type (void or data type) |
-| **Called**      | Automatically when object is created | Explicitly called using object or class     |
-| **Inheritance** | Not inherited, cannot be overridden  | Inherited, can be overridden                |
-| **Overloading** | Allowed (constructor overloading)    | Allowed (method overloading)                |
-| **Example**     | `Car c = new Car("Red");`            | `c.drive();`                                |
-
-
-Q8. can we make constructor private if yes then how it object will be created.?
-👉 Yes , If a constructor is private, then we can not create an object directly from outside the class using new but There are some common use cases:
-- Singleton Design Pattern
-- Factory Methods  :
-  eg- 
-  class Car {
-    private Car() {}
-    public static Car createCar() {
-        return new Car(); // object created here
-    }}
-    Car c = Car.createCar(); 
-
-Q9. Why Do We Create a Default Constructor?
-- If we just need to create an object without passing values.
-- Sometimes, we want to set initial values when an object is created.  eg - :  class Student {
-                                                                                   String name;
-                                                                                       int age;
-                                                                                     Student() {
-                                                                                         name = "Unknown";
-                                                                                           age = 0;
-                                                                                         }}
-- When you also define parameterized constructors in your class, the compiler will not provide the default one. If you still want to allow object creation without parameters, you need to explicitly create the default constructor yourself.
 
 
 
-Q10. if constructor and setter do the same work then why constructor or setter ?
-👉 Both constructor and setter can assign values to fields of a class.
-| Feature          | Constructor                                 | Setter                                                      |
-| ---------------- | ------------------------------------------- | ----------------------------------------------------------- |
-| **When called**  | At object creation                          | Any time after object creation                              |
-| **Purpose**      | Mandatory initialization                    | Modify/update values                                        |
-| **Reusability**  | Cannot be reused once object is created     | Can be called multiple times                                |
-| **Overloading**  | Can be overloaded                           | Can also be overloaded (method)                             |
-| **Immutability** | Helps create immutable objects (no setters) | Used in mutable objects                                     |
-| **Frameworks**   | Some frameworks prefer default constructor  | Frameworks like Spring use setters for dependency injection |
+
 
 
 
@@ -510,52 +193,6 @@ Q3. Types of methods in Java?
 - Abstract methods (declared in abstract class/interface, no body)
 - Final methods (cannot be overridden)
 - Synchronized methods (used in multithreading)
-
-
-
-Q8. What is method signature in Java?
-👉 Method signature = method name + parameter list.Return type is not part of signature.
- eg - add(int a, int b) 
-
-Q9. Can we overload methods by changing only return type?
-👉 ❌ No, because return type is not part of method signature.
-
-Q10. Can we override static methods in Java?
-👉 ❌ No, static methods are not overridden, they are hidden (method hiding).
-
-Q11. Can we override private methods in Java?
-👉 ❌ No, private methods are not visible to subclass, so cannot be overridden.
-
-Q12. Can we override final methods in Java?
-👉 ❌ No, final methods cannot be overridden.
-
-Q13. Can we overload static methods in Java?
-👉 ✅ Yes, static methods can be overloaded.
-
-Q14. What is method hiding?
-👉 If a subclass defines a static method with the same signature as a static method in superclass, it’s called method hiding, not overriding.
-    Which method runs depends on reference type, not object.
-
-Q15. Can a method be abstract and final together?
-👉 ❌ No, abstract = must be overridden, final = cannot be overridden → contradiction.
-
-Q16. What is a native method?
-👉 A method written in another language (like C/C++) and used in Java via JNI.
-Example: System.gc() internally calls native code.
-
-Q17. What happens if we call a method with wrong number of arguments?
-👉 Compile-time error: method not found.
-
-Q18. What is recursion in methods?
-👉 When a method calls itself to solve a problem.
-Example: factorial calculation.
-
-
-
-
-
-
-
 
 
 
@@ -612,62 +249,10 @@ Q11. Does Garbage Collector collect objects from stack?
 
 
 
-         STRING :
-        -----------
+ 
 
-Q1. What is String ?
-- A String is a sequence of characters, like a word, sentence, or any text. In Java, it is an object of the String class.
-- Strings are enclosed in double quotes.
-- Strings are immutable, which means once created, their value cannot be changed.
-- Strings can store letters, numbers, and symbols.
 
-Q2. How many ways to create String ?
-👉 there are two main ways to create a String:
-- Using String Literal :
-                 a. When you create a string using double quotes "", it’s called a string literal.
-                 b. These strings are stored in the String Pool.
-                 c. If the same string already exists in the pool, Java reuses it instead of creating a new object.
-                    eg-  String s1 = "Hello";
-                         String s2 = "Hello"; // s1 and s2 refer to the same object in the String Pool
- - Using new Keyword :
-                 a. When you create a string using new String(), it always creates a new object in heap memory, even if the same string exists in the String Pool.
-                     eg- String s3 = new String("Hello");
-                         String s4 = new String("Hello"); // s3 and s4 are different objects in heap
 
-Q3. Why String is Immutable ?
- - Security:
-        a. Strings are used for passwords, usernames, file paths, network connections.
-        b. If someone could change a string, your password or file path could be changed by mistake.
- - Memory Saving (String Pool):
-        a. Java keeps all string literals in a shared memory area called String Pool.
-        b. If strings were changeable, changing one string would affect all references pointing to it.
-        c. Immutable strings make reusing memory safe and fast.
- - Thread-Safety:
-         a. Immutable strings are safe to use in multiple threads because their value never changes.
-         b. No need for extra locks or synchronization.
-
-Q4. Tell Steps to Create an Immutable Class in Java ?
-   - Declare the class as final.
-   - Make all fields private and final.
-   - Do not provide setter methods.
-   - Initialize all fields via constructor.
-   - If class has mutable objects, return copies : For example, Date, List, or any object that can be changed. 
-     eg -  private final Date dob;
-                 public Date getDob() {
-                        return new Date(dob.getTime()); // return a copy
-                      }
-   - Provide only getters.
-
-Q5. What is String Pool?
-Special memory area in JVM where string literals are stored to avoid duplicates.
-
-Q6. Difference between == and equals() for String ?
-| Feature              | `==`                                               | `equals()`                                      |
-| -------------------- | -------------------------------------------------- | ----------------------------------------------- |
-| **What it compares** | Memory address (reference)                         | Actual content (characters)                     |
-| **Used for**         | Checking if two variables point to the same object | Checking if two strings have the same text      |
-| **Example**          | `str1 == str2`                                     | `str1.equals(str2)`                             |
-| **Result**           | True only if both refer to same object             | True if text is same, even if different objects |
 
 Q7. Difference between String vs StringBuilder vs StringBuffer ?
 | Class                     | Thread-Safe                                                 | Performance                                           |                                         
@@ -676,25 +261,7 @@ Q7. Difference between String vs StringBuilder vs StringBuffer ?
 | **StringBuilder** Mutable | ✅  (can change without creating new object)                | ❌ No (not thread-safe)                               |                                                  | 
 | **StringBuffer** Mutable  | ✅ Yes (thread-safe, uses synchronized methods)             | Slower than StringBuilder (because of synchronization) | 
 
-Q8. How to reverse a string in Java?
-Using StringBuilder.reverse() or manually using loops.
 
-Q9. What does intern() method?
-Returns string from pool if already exists, else adds to pool.
-
-Q10. What does substring() in Java.
-Returns part of string between start and end indexes.
-
-Q11. How to convert String to int and vice versa?
- - String → int: Integer.parseInt(str)
- - int → String: String.valueOf(num)
-
-Q12. Explain String.join() in Java 8.
-Joins multiple strings with a delimiter.
-
-Q13.Can you convert String to boolean?
-String str = "true";
-yes, Boolean.parseBoolean(str)); // true
 
 
 
